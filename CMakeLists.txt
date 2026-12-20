@@ -47,6 +47,7 @@ if(GRP_BUILD_TESTS)
         tests/test_config.cpp
         tests/test_monitor.cpp
         tests/test_sensors.cpp
+        tests/test_logger.cpp
     )
     target_link_libraries(grp-tests PRIVATE
         grp-core
