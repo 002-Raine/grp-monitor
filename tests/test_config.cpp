@@ -29,6 +29,21 @@ TEST(ConfigLoader, LoadsEightSensors) {
     EXPECT_EQ(cfg.size(), 8U);
 }
 
+TEST(ConfigLoader, ParsesInletAlarmAndWarningBounds) {
+    const auto cfg = ConfigLoader::load(configPath());
+    bool found = false;
+    for (const auto& c : cfg) {
+        if (c.name == "Давление на входе") {
+            found = true;
+            EXPECT_NEAR(c.minValue, 0.25, 1e-9);
+            EXPECT_NEAR(c.maxValue, 0.65, 1e-9);
+            EXPECT_NEAR(c.warnMin, 0.30, 1e-9);
+            EXPECT_NEAR(c.warnMax, 0.60, 1e-9);
+        }
+    }
+    EXPECT_TRUE(found);
+}
+
 TEST(ConfigLoader, ParsesPercentSensor) {
     const auto cfg = ConfigLoader::load(configPath());
     bool found = false;

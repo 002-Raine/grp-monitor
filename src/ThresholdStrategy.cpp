@@ -31,6 +31,19 @@ Level RangeThresholdStrategy::evaluate(double value,
         return Level::Alarm;
     }
 
+    // Если заданы абсолютные границы предупреждения, используем их:
+    // для давления на входе это 0.30/0.60 МПа при аварийном диапазоне 0.25/0.65.
+    if (cfg.warnMax > cfg.warnMin &&
+        cfg.warnMax > cfg.minValue && cfg.warnMin < cfg.maxValue) {
+        if (value < cfg.warnMin || value > cfg.warnMax) {
+            note = "выход за предупредительный диапазон [" +
+                   formatNumber(cfg.warnMin) + ", " +
+                   formatNumber(cfg.warnMax) + "]";
+            return Level::Warning;
+        }
+        return Level::Normal;
+    }
+
     const double margin = std::min(cfg.maxValue - cfg.nominal,
                                    cfg.nominal - cfg.minValue);
     if (margin > 0.0 &&

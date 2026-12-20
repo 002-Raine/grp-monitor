@@ -36,6 +36,8 @@ class SensorConfig <<struct>> {
   +nominal: double
   +minValue: double
   +maxValue: double
+  +warnMin: double
+  +warnMax: double
   +warnPct: double
   +alarmPct: double
   +upperWarn: double

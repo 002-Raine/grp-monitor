@@ -10,5 +10,7 @@ var structgrp_1_1_sensor_config =
     [ "unit", "structgrp_1_1_sensor_config.html#a783f8c532623ad73adcd44f4c6db43cd", null ],
     [ "upperAlarm", "structgrp_1_1_sensor_config.html#af73300f55113e3871de623a9c4faea2a", null ],
     [ "upperWarn", "structgrp_1_1_sensor_config.html#a0e2da85c7e9630a6aaf07422befe022b", null ],
+    [ "warnMax", "structgrp_1_1_sensor_config.html#a76a0c376db43dd92a36ab699d1274bdc", null ],
+    [ "warnMin", "structgrp_1_1_sensor_config.html#ac66f6504e6a8f50409c8cd12777f35b8", null ],
     [ "warnPct", "structgrp_1_1_sensor_config.html#a204335a2d90170b16f7f3ac1de2ba61e", null ]
 ];

@@ -62,6 +62,15 @@ double RandomSensor::makeWarningValue() {
         return 0.5 * (m_cfg.upperWarn + m_cfg.upperAlarm);
     }
     if (m_cfg.mode == ThresholdMode::Range) {
+        // При наличии абсолютных границ предупреждения выходим за них,
+        // но остаёмся внутри аварийного диапазона.
+        if (m_cfg.warnMax > m_cfg.warnMin &&
+            m_cfg.warnMax > m_cfg.minValue && m_cfg.warnMin < m_cfg.maxValue) {
+            if (high) {
+                return m_cfg.warnMax + 0.25 * (m_cfg.maxValue - m_cfg.warnMax);
+            }
+            return m_cfg.warnMin - 0.25 * (m_cfg.warnMin - m_cfg.minValue);
+        }
         const double margin = std::min(m_cfg.maxValue - m_cfg.nominal,
                                        m_cfg.nominal - m_cfg.minValue);
         if (margin <= 0.0) return m_cfg.nominal;

@@ -22,6 +22,19 @@ SensorConfig rangeConfig() {
     return c;
 }
 
+SensorConfig inletConfig() {
+    SensorConfig c;
+    c.name = "Давление на входе";
+    c.unit = "МПа";
+    c.mode = ThresholdMode::Range;
+    c.nominal = 0.45;
+    c.minValue = 0.25;
+    c.maxValue = 0.65;
+    c.warnMin = 0.30;
+    c.warnMax = 0.60;
+    return c;
+}
+
 SensorConfig percentConfig() {
     SensorConfig c;
     c.name = "Давление на выходе";
@@ -65,6 +78,26 @@ TEST(ThresholdStrategy, RangeAlarmLow) {
     std::string note;
     EXPECT_EQ(checker.evaluate(0.20, note), Level::Alarm);
     EXPECT_NE(note.find("диапазон"), std::string::npos);
+}
+
+TEST(ThresholdStrategy, RangeWarningBelowWarnMin) {
+    ThresholdChecker checker(inletConfig());
+    std::string note;
+    EXPECT_EQ(checker.evaluate(0.28, note), Level::Warning);
+    EXPECT_NE(note.find("предупредительный диапазон"), std::string::npos);
+}
+
+TEST(ThresholdStrategy, RangeWarningAboveWarnMax) {
+    ThresholdChecker checker(inletConfig());
+    std::string note;
+    EXPECT_EQ(checker.evaluate(0.62, note), Level::Warning);
+}
+
+TEST(ThresholdStrategy, RangeAlarmBelowAlarmMin) {
+    ThresholdChecker checker(inletConfig());
+    std::string note;
+    EXPECT_EQ(checker.evaluate(0.22, note), Level::Alarm);
+    EXPECT_NE(note.find("0.250"), std::string::npos);
 }
 
 TEST(ThresholdStrategy, PercentNormal) {

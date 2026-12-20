@@ -108,6 +108,10 @@ std::vector<SensorConfig> ConfigLoader::load(const std::string& path) {
             current.minValue = parseDouble(key, val);
         } else if (key == "max") {
             current.maxValue = parseDouble(key, val);
+        } else if (key == "warnMin") {
+            current.warnMin = parseDouble(key, val);
+        } else if (key == "warnMax") {
+            current.warnMax = parseDouble(key, val);
         } else if (key == "warnPct") {
             current.warnPct = parseDouble(key, val);
         } else if (key == "alarmPct") {
