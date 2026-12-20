@@ -1,0 +1,35 @@
+@startuml
+' Иерархия датчиков
+top to bottom direction
+scale 2
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 15
+skinparam ArrowColor #1F4E79
+skinparam ArrowThickness 1.5
+skinparam classAttributeIconSize 0
+skinparam roundCorner 8
+skinparam classBackgroundColor #F4F8FD
+skinparam classBorderColor #2F5597
+skinparam interfaceBackgroundColor #FFF8E7
+skinparam interfaceBorderColor #A66B00
+skinparam nodesep 30
+skinparam ranksep 30
+
+interface ISensor {
+  +read(): double
+  +name(): string
+  +unit(): string
+}
+
+class RandomSensor
+class FilterSensor
+class RegulatorSensor
+class SafetyValveSensor
+
+ISensor <|.. RandomSensor
+ISensor <|.. FilterSensor
+ISensor <|.. RegulatorSensor
+ISensor <|.. SafetyValveSensor
+@enduml

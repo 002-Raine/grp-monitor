@@ -1,0 +1,47 @@
+@startuml
+' Диаграмма вариантов использования системы мониторинга ГРП
+top to bottom direction
+scale 2
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 15
+skinparam ArrowColor #1F4E79
+skinparam ArrowThickness 1.5
+skinparam usecaseBackgroundColor #F4F8FD
+skinparam usecaseBorderColor #2F5597
+skinparam usecaseBorderThickness 1.5
+skinparam rectangleBackgroundColor #FFFFFF
+skinparam rectangleBorderColor #2F5597
+skinparam rectangleBorderThickness 2
+skinparam actorBorderColor #1F4E79
+skinparam actorStyle awesome
+
+actor "Оператор" as Operator
+
+rectangle "Система мониторинга ГРП" as System {
+  usecase "Запустить мониторинг" as Start
+  usecase "Просмотреть журнал" as ViewLog
+  usecase "Запросить отчёт" as Request
+  usecase "Загрузить конфигурацию" as LoadCfg
+  usecase "Опросить датчики" as Poll
+  usecase "Проконтролировать пороги" as Check
+  usecase "Записать журнал" as Log
+  usecase "Уведомить подписчиков" as Notify
+  usecase "Рассчитать показатели" as Stats
+  usecase "Сформировать отчёт" as Report
+}
+
+Operator --> Start
+Operator --> ViewLog
+Operator --> Request
+
+Start ..> LoadCfg : <<include>>
+Start ..> Poll : <<include>>
+Poll ..> Check : <<include>>
+Check ..> Log : <<include>>
+Check ..> Notify : <<extend>>
+ViewLog ..> Log : <<include>>
+Request ..> Report : <<include>>
+Report ..> Stats : <<include>>
+@enduml

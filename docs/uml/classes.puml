@@ -1,0 +1,101 @@
+@startuml
+' Диаграмма классов ядра системы мониторинга ГРП
+top to bottom direction
+scale 2
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+skinparam ArrowColor #1F4E79
+skinparam ArrowThickness 1.5
+skinparam classAttributeIconSize 0
+skinparam roundCorner 8
+skinparam nodesep 30
+skinparam ranksep 35
+skinparam classBackgroundColor #F4F8FD
+skinparam classBorderColor #2F5597
+skinparam classBorderThickness 1.5
+skinparam interfaceBackgroundColor #FFF8E7
+skinparam interfaceBorderColor #A66B00
+
+interface ISensor {
+  +read(): double
+  +name(): string
+  +unit(): string
+}
+
+class SensorFactory {
+  +{static} create(cfg: SensorConfig, seed: unsigned): ISensor
+}
+
+class SensorConfig <<struct>> {
+  +name: string
+  +unit: string
+  +kind: SensorKind
+  +mode: ThresholdMode
+  +nominal: double
+  +minValue: double
+  +maxValue: double
+  +warnPct: double
+  +alarmPct: double
+  +upperWarn: double
+  +upperAlarm: double
+}
+
+class Monitor {
+  -sensors: vector<SensorEntry>
+  -observers: vector<IObserver>
+  +addSensor(sensor: ISensor, cfg: SensorConfig)
+  +attach(observer: IObserver)
+  +pollOnce()
+  +buildReport(dtHours: double): string
+}
+
+class SensorEntry <<struct>> {
+  +sensor: ISensor
+  +config: SensorConfig
+  +checker: ThresholdChecker
+  +stats: Statistics
+}
+
+class Statistics {
+  +add(value: double)
+  +average(): double
+  +minimum(): double
+  +maximum(): double
+  +integral(dt: double): double
+}
+
+class ThresholdChecker {
+  -cfg: SensorConfig
+  -strategy: IThresholdStrategy
+  +evaluate(value: double, note: string): Level
+}
+
+interface IThresholdStrategy {
+  +evaluate(value: double, cfg: SensorConfig, note: string): Level
+}
+
+interface IObserver {
+  +onReading(reading: Reading)
+  +onEvent(message: string)
+}
+
+class Logger {
+  -file: ofstream
+  -console: bool
+  +onReading(reading: Reading)
+  +onEvent(message: string)
+}
+
+SensorFactory ..> ISensor : <<create>>
+SensorFactory ..> SensorConfig
+Monitor *-- "*" SensorEntry
+SensorEntry o-- ISensor
+SensorEntry o-- ThresholdChecker
+SensorEntry o-- Statistics
+SensorEntry --> SensorConfig
+Monitor o-- "*" IObserver
+Logger ..|> IObserver
+ThresholdChecker o-- IThresholdStrategy
+@enduml

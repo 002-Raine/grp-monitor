@@ -1,0 +1,38 @@
+@startuml
+' Диаграмма состояний контролируемого параметра
+scale 2
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 16
+skinparam ArrowColor #1F4E79
+skinparam ArrowThickness 1.6
+skinparam stateBackgroundColor #F4F8FD
+skinparam stateBorderColor #2F5597
+skinparam stateBorderThickness 1.5
+skinparam stateFontStyle bold
+
+state "Normal\nзначение в норме" as Normal
+state "Warning\nпредупреждение" as Warning
+state "Alarm\nавария" as Alarm
+
+[*] --> Normal : запуск мониторинга
+
+Normal --> Warning : достигнута предупредительная граница
+Normal --> Alarm : значение сразу за аварийной границей
+Warning --> Alarm : достигнута аварийная граница
+Warning --> Normal : возврат в норму
+Alarm --> Warning : снижение до предупреждения
+Alarm --> Normal : нормализация значения
+
+note right of Warning
+  Warning не является аварией:
+  система пишет событие и продолжает опрос.
+end note
+
+note right of Alarm
+  Alarm: фиксируется событие,
+  уведомляются все подписчики,
+  сохраняется запись в журнале.
+end note
+@enduml
