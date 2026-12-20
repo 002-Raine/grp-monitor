@@ -1,0 +1,17 @@
+# Doxygen configuration for GRP monitor
+PROJECT_NAME           = "Система мониторинга ГРП"
+PROJECT_BRIEF          = "Вариант 8. Газорегуляторный пункт (ГРП)"
+OUTPUT_DIRECTORY       = docs/doxygen
+INPUT                  = include src tests README.md
+FILE_PATTERNS          = *.h *.hpp *.cpp *.md
+RECURSIVE              = YES
+EXCLUDE                = third_party build docs
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+USE_MDFILE_AS_MAINPAGE = README.md
+HAVE_DOT               = NO
+GENERATE_TREEVIEW      = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO

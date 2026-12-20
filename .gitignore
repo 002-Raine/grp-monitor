@@ -1,0 +1,8 @@
+build/
+.grp-monitor/
+*.log
+report.txt
+test_output.txt
+ctest_output.txt
+.vscode/
+*.user
