@@ -1,0 +1,67 @@
+@startuml
+' Диаграмма последовательности одного цикла опроса и формирования отчёта
+scale 2
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 15
+skinparam ArrowColor #1F4E79
+skinparam ArrowThickness 1.5
+skinparam sequenceLifeLineBackgroundColor #DCE6F2
+skinparam sequenceLifeLineBorderColor #2F5597
+skinparam sequenceParticipantBackgroundColor #F4F8FD
+skinparam sequenceParticipantBorderColor #2F5597
+skinparam actorStyle awesome
+
+actor "Оператор" as User
+participant "main (CLI)" as CLI
+participant "Monitor" as Mon
+participant "ISensor" as Sensor
+participant "ThresholdChecker" as Check
+participant "Statistics" as Stats
+participant "IObserver\n(Logger)" as Obs
+
+User -> CLI : grp-monitor config/grp.ini 30 --report
+activate CLI
+
+loop 30 циклов опроса
+  CLI -> Mon : pollOnce()
+  activate Mon
+
+  loop каждый датчик
+    Mon -> Sensor : read()
+    activate Sensor
+    Sensor --> Mon : value
+    deactivate Sensor
+
+    Mon -> Check : evaluate(value, note)
+    activate Check
+    Check --> Mon : level, note
+    deactivate Check
+
+    Mon -> Stats : add(value)
+    Mon -> Obs : onReading(reading)
+
+    alt level = Alarm или Warning
+      Mon -> Obs : onEvent(message)
+    else уровень Normal
+      Mon -> Mon : без нового события
+    end
+
+    group Учёт состояния ГРП
+      Mon -> Mon : переключение линий / отказ / ПК
+    end
+  end
+
+  deactivate Mon
+end
+
+CLI -> Mon : buildReport(dtHours)
+activate Mon
+Mon -> Stats : average / minimum / maximum / integral
+Mon --> CLI : текст отчёта
+deactivate Mon
+
+CLI --> User : консоль и report.txt
+deactivate CLI
+@enduml
